@@ -11,6 +11,10 @@ export type PluginsSettingsLocaleKey =
   | 'webSearchTitle' | 'webSearchDescription'
   | 'webSearchApiKey' | 'webSearchApiKeyHint' | 'webSearchApiKeySet' | 'webSearchApiKeyUnset'
   | 'webSearchBaseUrl' | 'webSearchBaseUrlHint' | 'webSearchMaxUses' | 'webSearchMaxUsesHint'
+  | 'modlensTitle' | 'modlensDescription'
+  | 'modlensApiKey' | 'modlensApiKeyHint' | 'modlensApiKeySet' | 'modlensApiKeyUnset'
+  | 'modlensProvider' | 'modlensProviderHint' | 'modlensBaseUrl' | 'modlensBaseUrlHint'
+  | 'modlensModel' | 'modlensModelHint'
 
 /** English copy. */
 export const en: Record<PluginsSettingsLocaleKey, string> = {
@@ -51,6 +55,18 @@ export const en: Record<PluginsSettingsLocaleKey, string> = {
   webSearchBaseUrlHint: 'Leave blank to use the provider default.',
   webSearchMaxUses: 'Max searches per request',
   webSearchMaxUsesHint: 'How many times one request may search before it must answer.',
+  modlensTitle: 'ModLens vision',
+  modlensDescription: 'The local modlens vision bridge for text-only models.',
+  modlensApiKey: 'API key',
+  modlensApiKeyHint: 'Stored outside the settings file. Leave blank to keep the current key.',
+  modlensApiKeySet: 'A key is configured.',
+  modlensApiKeyUnset: 'No key is configured; image reads fail until one is.',
+  modlensProvider: 'Engine',
+  modlensProviderHint: 'The vision engine name (openai, gemini-api, anthropic, ...).',
+  modlensBaseUrl: 'Endpoint',
+  modlensBaseUrlHint: 'Leave blank to use the engine default.',
+  modlensModel: 'Model',
+  modlensModelHint: 'The vision model id on that endpoint.',
 }
 
 /** Simplified Chinese copy. */
@@ -92,4 +108,16 @@ export const zh: Record<PluginsSettingsLocaleKey, string> = {
   webSearchBaseUrlHint: '留空则使用提供方默认地址。',
   webSearchMaxUses: '单次请求最多搜索次数',
   webSearchMaxUsesHint: '一次请求在必须作答前最多可以搜索多少次。',
+  modlensTitle: 'ModLens 视觉',
+  modlensDescription: '本地 modlens 视觉桥，为纯文本模型提供看图能力。',
+  modlensApiKey: 'API Key',
+  modlensApiKeyHint: '不写入设置文件。留空表示保持当前密钥。',
+  modlensApiKeySet: '已配置密钥。',
+  modlensApiKeyUnset: '未配置密钥；配置之前图片识别不可用。',
+  modlensProvider: '引擎',
+  modlensProviderHint: '视觉引擎名称（openai、gemini-api、anthropic 等）。',
+  modlensBaseUrl: '接口地址',
+  modlensBaseUrlHint: '留空则使用引擎默认地址。',
+  modlensModel: '模型',
+  modlensModelHint: '该接口上的视觉模型 ID。',
 }
