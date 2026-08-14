@@ -133,8 +133,8 @@ describe('serializeMessages', () => {
     expect(wire).toEqual([{ role: 'user', content: 'see chart' }])
   })
 
-  it('flattens image blocks to their attachment placeholder instead of erasing them', () => {
-    const wire = serializeMessages([createUserMessage({
+  it('rejects image blocks instead of silently flattening them away', () => {
+    expect(() => serializeMessages([createUserMessage({
       content: [{
         type: 'image',
         attachment: {
@@ -143,8 +143,7 @@ describe('serializeMessages', () => {
         },
       }],
       source: { kind: 'plugin', plugin: 'test' },
-    })])
-    expect(wire).toEqual([{ role: 'user', content: `[image attachment sha256:${'a'.repeat(64)}]` }])
+    })])).toThrow(expect.objectContaining({ code: 'UNSUPPORTED_CONTENT' }))
   })
 
   it('emits an empty user message rather than dropping block-less messages', () => {

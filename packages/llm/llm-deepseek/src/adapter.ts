@@ -185,7 +185,7 @@ export class DeepSeekAdapter extends LlmAdapter {
       // The chat-completions wire route is text-only regardless of catalog
       // membership, so the uncatalogued fallback declares the same negative
       // capability — "unknown" here would let the host accept and persist
-      // images the serializer can only flatten to placeholders.
+      // images the serializer must then reject.
       ...configured === undefined
         ? { provider, id: model, name: model, inputModalities: ['text' as const] }
         : modelInfo(provider, configured),
