@@ -59,6 +59,14 @@ export interface Config {
    * @default 1024
    */
   coldBlankProbeMaxBytes?: number
+  /**
+   * Accept image attachments from models that cannot consume them: each image
+   * block is rendered as a text block carrying the image's local object path,
+   * which a text-only deployment hands to an external vision recognizer.
+   * Without it, image messages from such models are rejected.
+   * @default false
+   */
+  unsupportedImageAsPath?: boolean
 }
 
 /**
@@ -77,6 +85,7 @@ export class ApiProxyService extends Service implements ApiProxy {
     sessionExportCompressionLevel: z.number().step(1).min(0).max(9)
       .default(DEFAULT_SESSION_LOG_COMPRESSION_LEVEL) as z<SessionLogCompressionLevel>,
     coldBlankProbeMaxBytes: z.natural().default(DEFAULT_COLD_BLANK_PROBE_MAX_BYTES),
+    unsupportedImageAsPath: z.boolean(),
   })
 
   readonly sessions: ApiProxy['sessions']
@@ -106,6 +115,9 @@ export class ApiProxyService extends Service implements ApiProxy {
       ...(config.coldBlankProbeMaxBytes === undefined
         ? {}
         : { coldBlankProbeMaxBytes: config.coldBlankProbeMaxBytes }),
+      ...(config.unsupportedImageAsPath === undefined
+        ? {}
+        : { unsupportedImageAsPath: config.unsupportedImageAsPath }),
     })
     this.sessions = api.sessions
     this.subagents = api.subagents

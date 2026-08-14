@@ -57,6 +57,18 @@ export abstract class AttachmentStore extends Service {
    * @throws the signal reason when aborted, or a storage error when verification fails.
    */
   abstract readImage(ref: ImageAttachmentRef, signal?: AbortSignal): Promise<StoredImageAttachment>
+
+  /**
+   * Absolute local filesystem path of one stored image, when this backend
+   * exposes one. Text-only deployments use it to hand image references to an
+   * external vision recognizer; a backend without a locally readable object
+   * returns `undefined`.
+   * @param _ref - durable reference from the session log.
+   * @returns the absolute object path, or `undefined` when the backend has none.
+   */
+  objectPath(_ref: ImageAttachmentRef): string | undefined {
+    return undefined
+  }
 }
 
 export default AttachmentStore

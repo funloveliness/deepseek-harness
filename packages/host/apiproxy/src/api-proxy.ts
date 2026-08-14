@@ -187,6 +187,21 @@ async function durablePromptContent(ctx: Context, content: readonly PromptConten
   return blocks
 }
 
+/** Render every image block as a text block carrying its local object path. */
+function renderImageBlocksAsPaths(ctx: Context, blocks: readonly ContentBlock[]): ContentBlock[] {
+  return blocks.map((block) => {
+    if (block.type !== 'image') return block
+    const path = ctx.attachments.objectPath(block.attachment)
+    if (path === undefined) {
+      throw new AttachmentError(
+        'Model does not support image input and the attachment backend exposes no local object path.',
+        'MODEL_DOES_NOT_SUPPORT_IMAGES',
+      )
+    }
+    return { type: 'text', text: `[image attachment: ${path} (${block.attachment.mediaType})]` }
+  })
+}
+
 /** Search durable content for an image reference, including nested tool results. */
 function imageBlockIn(content: unknown, match: (ref: ImageAttachmentRef) => boolean): ImageAttachmentRef | undefined {
   if (!Array.isArray(content)) return undefined
@@ -667,6 +682,12 @@ export interface ApiProxyDefaults {
    * falls back to platform detection ({@link canOpenNativePath}).
    */
   canOpenPath?: () => boolean
+  /**
+   * Accept image attachments from models that cannot consume them by
+   * rendering each image block as a text block carrying its local object
+   * path. Absent, image messages from such models are rejected.
+   */
+  unsupportedImageAsPath?: boolean
 }
 
 /** The tool/call payload fields the presenter path reads. */
@@ -2482,19 +2503,26 @@ export function createApiProxy(ctx: Context, defaults: ApiProxyDefaults): ApiPro
         const hasImage = content.some(part => part.type === 'image')
         const admit = async (): Promise<RpcResponse<{ accepted: true }>> => {
           try {
+            let imageFallback = false
             if (hasImage) {
               const current = selectionFor(agent).current
               const modelInfo = await ctx.llm.resolveModelInfo(current.provider, current.model)
               if (modelInfo.inputModalities !== undefined && !modelInfo.inputModalities.includes('image')) {
-                return err(request, {
-                  code: 'attachment-error',
-                  message: `Model "${current.model}" does not support image input.`,
-                  details: { reason: 'MODEL_DOES_NOT_SUPPORT_IMAGES' },
-                })
+                if (!defaults.unsupportedImageAsPath) {
+                  return err(request, {
+                    code: 'attachment-error',
+                    message: `Model "${current.model}" does not support image input.`,
+                    details: { reason: 'MODEL_DOES_NOT_SUPPORT_IMAGES' },
+                  })
+                }
+                imageFallback = true
               }
             }
             const durable = await durablePromptContent(ctx, content)
-            const message: UserMessage = createUserMessage({ content: durable, source })
+            const message: UserMessage = createUserMessage({
+              content: imageFallback ? renderImageBlocksAsPaths(ctx, durable) : durable,
+              source,
+            })
             if (mode === 'steer') agent.steer(message)
             else agent.followup(message)
           } catch (error: unknown) {

@@ -38,3 +38,7 @@ apps/web/dist/
 worktrees/
 .agents/worktrees/
 .typert-*/
+
+# Personal test artifacts
+dsh-web-ui.png
+图片识别/
