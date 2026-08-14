@@ -263,6 +263,11 @@
     - id: ui-settings-plugins
       name: '@deepseek-ai/dsh-client-ui-settings-plugins'
 
+    # ModLens vision settings card: the local modlens vision bridge's engine
+    # configuration (namespace modlens-funloveliness) as a plugin card.
+    - id: ui-modlens-settings
+      name: '@deepseek-ai/dsh-client-ui-modlens-settings'
+
     # Plan control: the composer plan seat over the plan projection + /plan channel.
     - id: ui-plan
       name: '@deepseek-ai/dsh-client-ui-plan'

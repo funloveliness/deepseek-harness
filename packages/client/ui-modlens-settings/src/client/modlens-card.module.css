@@ -1,0 +1,137 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--dsw-border, #3a3f4b);
+  border-radius: 8px;
+  background: var(--dsw-surface, #1e2230);
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.description {
+  margin: 2px 0 0;
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.label {
+  font-size: 13px;
+}
+
+.badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--dsw-badge, #2c3140);
+  opacity: 0.9;
+}
+
+.badgeMuted {
+  composes: badge;
+  opacity: 0.45;
+}
+
+.badgeError {
+  composes: badge;
+  background: var(--dsw-danger, #5c2a2a);
+}
+
+.reset {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--dsw-border, #3a3f4b);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  font-size: 13px;
+  border-radius: 4px;
+  border: 1px solid var(--dsw-border, #3a3f4b);
+  background: var(--dsw-input, #161a26);
+  color: inherit;
+}
+
+.hint {
+  margin: 0;
+  font-size: 11px;
+  opacity: 0.6;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.readOnly {
+  font-size: 11px;
+  opacity: 0.6;
+  margin-right: auto;
+}
+
+.discard,
+.save {
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.discard {
+  border: 1px solid var(--dsw-border, #3a3f4b);
+  background: transparent;
+  color: inherit;
+}
+
+.save {
+  border: 1px solid transparent;
+  background: var(--dsw-accent, #4a6cf7);
+  color: #fff;
+}
+
+.save:disabled,
+.discard:disabled,
+.reset:disabled,
+.input:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
