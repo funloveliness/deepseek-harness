@@ -18,7 +18,7 @@ import { createSnapshotStore } from '@deepseek-ai/dsh-client-runtime/client'
  * Namespace of the local modlens vision bridge. Spelled here rather than
  * imported: a client package must not depend on a Host package.
  */
-export const MODLENS_NS = 'modlens-funloveliness'
+export const MODLENS_NS = 'modlens-plus'
 
 /** Credential reference the engine resolves when the section names none. */
 export const DEFAULT_API_KEY_REF = 'DASHSCOPE_API_KEY'

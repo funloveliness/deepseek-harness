@@ -25,8 +25,8 @@ export type ModlensCardProps =
 const COPY = {
   expand: '展开设置',
   collapse: '收起设置',
-  title: 'ModLens 视觉',
-  description: '本地 modlens 视觉桥，为纯文本模型提供看图能力。',
+  title: 'ModLens Plus 视觉',
+  description: '本地 modlens-plus 视觉桥，为纯文本模型提供看图能力。',
   unsaved: '未保存',
   readOnly: '本部署的设置为只读。',
   save: '保存',
@@ -186,7 +186,7 @@ export function ModlensCard(props: ModlensCardProps) {
                 id={field.id}
                 label={field.label}
                 hint={field.hint}
-                placeholder={field.placeholder}
+                {...field.placeholder === undefined ? {} : { placeholder: field.placeholder }}
                 text={state[field.key].text}
                 overridden={state[field.key].overridden}
                 disabled={disabled}

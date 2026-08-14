@@ -45,7 +45,7 @@ export function apply(ctx: ClientContext): void {
   ctx.slots.inject('settings.plugin.item', function* () {
     yield ctx.slots.register({
       name: 'settings.plugin.item',
-      id: 'modlens-funloveliness',
+      id: 'modlens-plus',
       order: 30,
       inject: () => modlens.inject(),
     }, ModlensCard)
