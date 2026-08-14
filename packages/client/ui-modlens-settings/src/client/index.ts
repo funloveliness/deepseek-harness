@@ -23,7 +23,7 @@ export {
 export type { ModlensCardFace, ModlensCardFieldState, ModlensCardState, ModlensSettings } from './modlens-card-controller.ts'
 
 /** Required services (cordis fiber inject). */
-export const inject = ['slots', 'connection', 'settingsScope']
+export const inject = ['slots', 'connection', 'remote', 'settingsScope']
 
 /**
  * Mount the modlens card into the plugin configuration section.
