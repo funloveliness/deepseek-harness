@@ -37,11 +37,6 @@ function objectPath(root: string, sha256: string): string {
   return join(root, 'objects', sha256.slice(0, 2), sha256)
 }
 
-/** Resolve the absolute object path for one durable reference. */
-export function objectPathFor(root: string, ref: ImageAttachmentRef): string {
-  return objectPath(root, ensureReference(ref))
-}
-
 function ensureReference(ref: ImageAttachmentRef): string {
   const match = ID_PATTERN.exec(String(ref.attachmentId))
   if (match?.[1] === undefined) throw new AttachmentError('Attachment reference is invalid.', 'INVALID_ATTACHMENT_REF')
