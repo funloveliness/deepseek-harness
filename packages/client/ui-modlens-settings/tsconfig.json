@@ -15,6 +15,9 @@
       "path": "../runtime"
     },
     {
+      "path": "../ui-primitives"
+    },
+    {
       "path": "../ui-settings"
     },
     {
