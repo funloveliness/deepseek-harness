@@ -187,10 +187,12 @@ async function durablePromptContent(ctx: Context, content: readonly PromptConten
   return blocks
 }
 
-/** Render every image block as a text block carrying its local object path. */
-function renderImageBlocksAsPaths(ctx: Context, blocks: readonly ContentBlock[]): ContentBlock[] {
-  return blocks.map((block) => {
-    if (block.type !== 'image') return block
+/** Append a local-object-path text block beside every image block. */
+function appendImagePathBlocks(ctx: Context, blocks: readonly ContentBlock[]): ContentBlock[] {
+  const out: ContentBlock[] = []
+  for (const block of blocks) {
+    out.push(block)
+    if (block.type !== 'image') continue
     const path = ctx.attachments.objectPath(block.attachment)
     if (path === undefined) {
       throw new AttachmentError(
@@ -198,8 +200,9 @@ function renderImageBlocksAsPaths(ctx: Context, blocks: readonly ContentBlock[])
         'MODEL_DOES_NOT_SUPPORT_IMAGES',
       )
     }
-    return { type: 'text', text: `[image attachment: ${path} (${block.attachment.mediaType})]` }
-  })
+    out.push({ type: 'text', text: `[image attachment: ${path} (${block.attachment.mediaType})]` })
+  }
+  return out
 }
 
 /** Search durable content for an image reference, including nested tool results. */
@@ -2520,7 +2523,7 @@ export function createApiProxy(ctx: Context, defaults: ApiProxyDefaults): ApiPro
             }
             const durable = await durablePromptContent(ctx, content)
             const message: UserMessage = createUserMessage({
-              content: imageFallback ? renderImageBlocksAsPaths(ctx, durable) : durable,
+              content: imageFallback ? appendImagePathBlocks(ctx, durable) : durable,
               source,
             })
             if (mode === 'steer') agent.steer(message)
