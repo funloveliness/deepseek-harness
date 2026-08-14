@@ -1,6 +1,6 @@
 /**
- * The modlens-funloveliness card's staged form over the
- * `modlens-funloveliness` settings namespace (the local modlens fork's vision
+ * The modlens-plus card's staged form over the
+ * `modlens-plus` settings namespace (the local modlens fork's vision
  * bridge).
  *
  * The engine key is the one control that does not live in the section: its
@@ -109,7 +109,7 @@ interface StagedEdit {
 /** The section fields this card edits, as field names. */
 const SECTION_FIELDS = ['provider', 'baseUrl', 'model'] as const
 
-/** Bridges the `modlens-funloveliness` scope and the credentials domain onto the card. */
+/** Bridges the `modlens-plus` scope and the credentials domain onto the card. */
 export class ModlensCardController {
   private readonly staged = new Map<string, StagedEdit>()
   private readonly store: SnapshotStore<ModlensCardState>
@@ -118,7 +118,7 @@ export class ModlensCardController {
   private failed = false
 
   /**
-   * @param scope - the bound settings scope for the `modlens-funloveliness` namespace.
+   * @param scope - the bound settings scope for the `modlens-plus` namespace.
    * @param api - wire face used for the credential the section references.
    */
   constructor(

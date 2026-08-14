@@ -1,5 +1,5 @@
 /**
- * The modlens-funloveliness card: the vision bridge's default engine, its
+ * The modlens-plus card: the vision bridge's default engine, its
  * endpoint and model, and the key — which is written through the credentials
  * domain, never into the settings section, so the literal never rides a
  * response. The chrome and fields mirror the shipped ui-settings-plugins

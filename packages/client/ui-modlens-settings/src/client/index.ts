@@ -1,6 +1,6 @@
 /**
  * ModLens vision settings card, browser half — registers the
- * `modlens-funloveliness` configuration card into the plugin configuration
+ * `modlens-plus` configuration card into the plugin configuration
  * section (`settings.plugin.item` slot declared by ui-settings-plugins).
  * The card is fully self-contained: it binds its own settings scope and
  * writes the engine key through the credentials domain.
